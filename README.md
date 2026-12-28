@@ -1,4 +1,6 @@
-Short Description (Portfolio Card / GitHub)
+URL: https://pinoy-food-guard-2857.ai.studio
+
+Short Description
 Pinoy Food Guard (Bantay-Kalusugan) is a full-stack web app that lets users snap or upload food label photos to receive an instant health safety score (0–100), risk flags, Taglish nutrition guidance, and healthier local supermarket alternatives tailored to the Filipino diet.
 Full Portfolio Write-Up
 
