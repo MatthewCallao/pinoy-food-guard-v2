@@ -1,0 +1,12 @@
+{
+  "name": "Remix Pinoy Food Guard",
+  "description": "Scan food labels for health safety analysis based on FDA Philippines standards and local Filipino diet needs.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "image-analysis",
+    "nutrition-advice",
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

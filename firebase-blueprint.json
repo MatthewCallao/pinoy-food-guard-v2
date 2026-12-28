@@ -1,0 +1,60 @@
+{
+  "entities": {
+    "ScanHistoryItem": {
+      "title": "Scan History Item",
+      "description": "A record of a single food label scan and analysis.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the scan." },
+        "productName": { "type": "string", "description": "Name of the analyzed product." },
+        "healthScore": { "type": "number", "description": "Health score from 0-100." },
+        "timestamp": { "type": "number", "description": "Unix timestamp of the scan." },
+        "healthMode": { "type": "string", "description": "The mode used for analysis (e.g., General, Hypertension, Diabetic)." },
+        "userId": { "type": "string", "description": "UID of the user who performed the scan." }
+      },
+      "required": ["id", "productName", "healthScore", "timestamp", "healthMode", "userId"]
+    },
+    "UserStats": {
+      "title": "User Stats",
+      "description": "Gamification statistics for a user.",
+      "type": "object",
+      "properties": {
+        "xp": { "type": "number", "description": "Current experience points." },
+        "level": { "type": "number", "description": "Current user level." },
+        "streak": { "type": "number", "description": "Number of consecutive days scanned." },
+        "lastScanDate": { "type": "string", "description": "Date of the last scan in YYYY-MM-DD format." },
+        "totalScans": { "type": "number", "description": "Total number of scans performed." },
+        "userId": { "type": "string", "description": "UID of the user." }
+      },
+      "required": ["xp", "level", "streak", "totalScans", "userId"]
+    },
+    "Badge": {
+      "title": "Badge",
+      "description": "An award or achievement unlocked by the user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the badge." },
+        "name": { "type": "string", "description": "Name of the badge." },
+        "description": { "type": "string", "description": "Description of why the badge was awarded." },
+        "icon": { "type": "string", "description": "Lucide icon name for the badge." },
+        "unlockedAt": { "type": "number", "description": "Unix timestamp when the badge was unlocked." },
+        "userId": { "type": "string", "description": "UID of the user who earned the badge." }
+      },
+      "required": ["id", "name", "description", "icon", "unlockedAt", "userId"]
+    }
+  },
+  "firestore": {
+    "/scans/{scanId}": {
+      "schema": "ScanHistoryItem",
+      "description": "Collection of all food scans."
+    },
+    "/stats/{userId}": {
+      "schema": "UserStats",
+      "description": "User statistics and progress."
+    },
+    "/badges/{badgeId}": {
+      "schema": "Badge",
+      "description": "Achievements unlocked by users."
+    }
+  }
+}

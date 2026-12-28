@@ -1,0 +1,75 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Default Deny Catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Helpers ---
+    function isSignedIn() { return request.auth != null; }
+    function isOwner(userId) { return isSignedIn() && request.auth.uid == userId; }
+    function isValidId(id) { return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_-]+$'); }
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+
+    // --- Validation Blueprints ---
+    function isValidScan(data) {
+      return data.keys().hasAll(['id', 'productName', 'healthScore', 'timestamp', 'healthMode', 'userId'])
+        && data.keys().size() == 6
+        && data.id is string && data.id.size() <= 100
+        && data.productName is string && data.productName.size() <= 200
+        && data.healthScore is number && data.healthScore >= 0 && data.healthScore <= 100
+        && data.timestamp is number
+        && data.healthMode is string && data.healthMode.size() <= 50
+        && data.userId == request.auth.uid;
+    }
+
+    function isValidStats(data) {
+      return data.keys().hasAll(['xp', 'level', 'streak', 'lastScanDate', 'totalScans', 'userId'])
+        && data.keys().size() == 6
+        && data.xp is number && data.xp >= 0
+        && data.level is number && data.level >= 1
+        && data.streak is number && data.streak >= 0
+        && (data.lastScanDate is string || data.lastScanDate == null)
+        && data.totalScans is number && data.totalScans >= 0
+        && data.userId == request.auth.uid;
+    }
+
+    function isValidBadge(data) {
+      return data.keys().hasAll(['id', 'name', 'description', 'icon', 'unlockedAt', 'userId'])
+        && data.keys().size() == 6
+        && data.id is string && data.id.size() <= 100
+        && data.name is string && data.name.size() <= 100
+        && data.description is string && data.description.size() <= 300
+        && data.icon is string && data.icon.size() <= 50
+        && data.unlockedAt is number
+        && data.userId == request.auth.uid;
+    }
+
+    // --- Collection Routes ---
+
+    match /scans/{scanId} {
+      allow create: if isSignedIn() && isValidId(scanId) && isValidScan(incoming());
+      allow get: if isSignedIn() && (resource == null || existing().userId == request.auth.uid);
+      allow list: if isSignedIn() && resource.data.userId == request.auth.uid;
+      // Scans are immutable for safety
+      allow update, delete: if false;
+    }
+
+    match /stats/{userId} {
+      allow get: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidStats(incoming());
+      allow update: if isOwner(userId) && isValidStats(incoming()) && incoming().userId == existing().userId;
+      allow delete: if false;
+    }
+
+    match /badges/{badgeId} {
+      allow create: if isSignedIn() && isValidId(badgeId) && isValidBadge(incoming());
+      allow get: if isSignedIn() && (resource == null || existing().userId == request.auth.uid);
+      allow list: if isSignedIn() && resource.data.userId == request.auth.uid;
+      // Badges are permanent
+      allow update, delete: if false;
+    }
+  }
+}

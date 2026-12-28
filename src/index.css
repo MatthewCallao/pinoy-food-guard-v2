@@ -1,0 +1,36 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-serif: "Libre Baskerville", serif;
+  
+  --color-brand-yellow: #FFD700;
+  --color-brand-blue: #0038A8;
+  --color-brand-red: #CE1126;
+  
+  --color-sage: #f0f4f0;
+  --color-mint: #dcfce7;
+  --color-forest: #166534;
+  --color-wellness-cream: #fbfbf8;
+  
+  --color-healthy: #16a34a;
+  --color-moderate: #d97706;
+  --color-caution: #dc2626;
+}
+
+@layer base {
+  body {
+    @apply bg-wellness-cream text-neutral-900 antialiased;
+  }
+}
+
+/* Custom organic shapes */
+.organic-shape {
+  border-radius: 64% 36% 27% 73% / 55% 58% 42% 45%;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
